@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head><script>function waslaRoute(){if(/^#(join|login)(\?|$)/.test(location.hash))location.replace('merchant.html')}waslaRoute();addEventListener('hashchange',waslaRoute)</script>
+  <head><script>function goWasla(){if(/^#(admin|dashboard|k-|login)/.test(location.hash)){location.replace("#home");return}if(location.hash==='#join')location.replace('merchant.html');if(location.hash==='#login')location.replace('merchant.html')}goWasla();addEventListener('hashchange',goWasla)</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>وصلة</title>
@@ -30,8 +30,7 @@
     </svg>
     <div class="demo">
       <div class="wrap">
-        <span>بيانات للمثال. شاهد:</span><a href="#home">زائر</a><a href="#dashboard">تاجر</a><a href="#admin">إدارة</a
-        ><a href="#k-new">عقد عميل</a>
+        <a href="merchant.html?view=stores">المتاجر المعتمدة</a> • بقية العروض تجريبية
       </div>
     </div>
     <div id="v-k-live" class="view" hidden>
@@ -9402,11 +9401,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -9524,11 +9519,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -9584,7 +9575,7 @@
                     الزيارات والتواصل
                   </li>
                 </ul>
-                <a class="btn line2" href="merchant.html">اطلب هذه الباقة</a>
+                <a class="btn line2" href="merchant.html?plan=store">اطلب هذه الباقة</a>
               </article>
               <article class="products">
                 <h3>عرض متجرك مع 20 منتجًا</h3>
@@ -9607,7 +9598,7 @@
                     منتجاتك في البحث بالاسم
                   </li>
                 </ul>
-                <a class="btn lead2" href="merchant.html">اطلب هذه الباقة</a>
+                <a class="btn lead2" href="merchant.html?plan=products">اطلب هذه الباقة</a>
               </article>
               <article class="online-store">
                 <h3>باقة المتاجر الإلكترونية</h3>
@@ -9630,7 +9621,7 @@
                     لحد 50 منتجًا بصورها وأسعارها
                   </li>
                 </ul>
-                <a class="btn lead2" href="merchant.html">اطلب باقة المتجر الإلكتروني</a>
+                <a class="btn lead2" href="merchant.html?plan=online">اطلب باقة المتجر الإلكتروني</a>
               </article>
             </div>
           </div>
@@ -9648,7 +9639,7 @@
             </div>
             <div>
               <p class="cost2">30 دولار أسبوعيًا</p>
-              <a class="btn" href="merchant.html">اطلب الإعلان</a>
+              <a class="btn" href="merchant.html?plan=featured">اطلب الإعلان</a>
             </div>
           </article>
         </section>
@@ -9669,7 +9660,7 @@
               <li>زر واتساب مباشر للاتصال أو الطلب.</li>
               <li>يلزم الدفع والمراجعة والموافقة قبل النشر.</li>
             </ul>
-            <a class="btn lead2" href="merchant.html">قدم طلب عرض لقطة</a>
+            <a class="btn lead2" href="merchant.html?plan=snap">قدم طلب عرض لقطة</a>
           </article>
           <div class="snapshot-terms">
             <h3>شروط عرض اللقطات</h3>
@@ -9701,7 +9692,7 @@
             <details>
               <summary>كم منتجًا أقدر أعرض؟</summary>
               <p>
-                حتى 20 منتجًا في باقة المنتجات، وتبدّلها متى شئت. الباقة الأخرى تعرض متجرك ووسائل التواصل بدون منتجات.
+                حتى 20 منتجًا في باقة المنتجات، وتتولى إدارة وصلة تعديلها بعد الإرسال. الباقة الأخرى تعرض متجرك ووسائل التواصل بدون منتجات.
               </p>
             </details>
             <details>
@@ -9756,11 +9747,7 @@
             ><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -9821,11 +9808,7 @@
             ><a href="#favorites">المفضلات</a><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -10838,11 +10821,7 @@
             ><a href="#favorites">المفضلات</a><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -12244,11 +12223,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -12324,11 +12299,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -12405,11 +12376,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -12486,11 +12453,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -13047,11 +13010,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -13607,11 +13566,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -13999,11 +13954,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -15174,11 +15125,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -16088,11 +16035,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -16660,11 +16603,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -17194,11 +17133,7 @@
             ><a href="#favorites">المفضلات</a><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -18721,7 +18656,7 @@
                 <p>اعرضها في وصلة والزبون يطلبها منك مباشرة.</p>
               </div>
               <div class="acts">
-                <a class="btn lead2" href="merchant.html">أضف إعلانك</a><a class="btn clear" href="#snapshots">عرض الكل</a>
+                <a class="btn lead2" href="merchant.html?plan=snap">أضف إعلانك</a><a class="btn clear" href="#snapshots">عرض الكل</a>
               </div>
             </section>
           </div>
@@ -18763,11 +18698,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -19112,11 +19043,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -19426,11 +19353,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -19746,11 +19669,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -19807,11 +19726,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -20168,11 +20083,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -20583,11 +20494,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -20978,11 +20885,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -22122,11 +22025,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -22850,11 +22749,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -23277,11 +23172,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -23399,11 +23290,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -24255,11 +24142,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -24634,11 +24517,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -25133,11 +25012,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -25632,11 +25507,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -26120,11 +25991,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -26604,11 +26471,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -27656,11 +27519,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -28257,11 +28116,7 @@
             ><a href="#news">الأخبار</a><a href="#plans">الباقات</a>
           </div>
           <div class="side">
-            <a class="ico" aria-label="دخول التجار" href="merchant.html"
-              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle></svg></a
-            ><a class="btn" href="merchant.html">أضف متجرك</a>
+            <a href="merchant.html?view=stores">الدليل</a><a class="btn" href="merchant.html">أضف متجرك</a>
           </div>
         </nav>
       </header>
@@ -28359,7 +28214,7 @@
         </div>
         <div>
           <h2>للتجار</h2>
-          <a href="merchant.html">قدّم طلب انضمام</a><a href="#plans">الباقات</a><a href="merchant.html">دخول التجار</a>
+          <a href="merchant.html">قدّم طلب انضمام</a><a href="#plans">الباقات</a><a href="merchant.html?view=stores">المتاجر المعتمدة</a>
         </div>
       </div>
       <div class="wrap seen">
