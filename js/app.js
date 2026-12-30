@@ -1466,7 +1466,7 @@
             ? b.at - a.at
             : (!!f.gov && (b.g === f.gov) - (a.g === f.gov)) ||
               (t[0] && norm(b.n).includes(t[0]) - norm(a.n).includes(t[0])) ||
-              b.featured - a.featured ||
+              Number(!!b.live)-Number(!!a.live) || b.featured - a.featured ||
               b.at - a.at,
     );
   };
@@ -1592,6 +1592,7 @@
   };
   L.find({
     suggest: async (q) => {
+      await Promise.race([directoryReady,new Promise(done=>setTimeout(done,1200))]);
       const t = L.terms(q),
         every = (x) => t.every((w) => norm(x).includes(w));
       return {
@@ -1602,7 +1603,7 @@
         stores: STORES.filter((o) => every(o.n + " " + o.g))
           .sort((a, b) => norm(b.n).includes(t[0]) - norm(a.n).includes(t[0]))
           .slice(0, 5)
-          .map((o) => ({ slug: o.s, name: o.n, note: o.g + "، خصم " + o.off + "%", logo: o.logo })),
+          .map((o) => ({ slug: o.s, name: o.n, note: o.live ? o.g+" • "+o.d : o.g + "، خصم " + o.off + "%", logo: o.logo })),
         products: STORES.flatMap((o) =>
           o.p
             .filter((x) => every(x + " " + o.n) && norm(x).includes(t[0]))
@@ -1617,7 +1618,7 @@
       else location.hash = h;
     },
     logo: (x) => x,
-    store: (x) => "#s-" + x,
+    store: (x) => x.startsWith("live-") ? storeURL(x) : "#s-" + x,
     list: (x) => "#all?" + x,
   });
   const DEFAULT_BANK_ACCOUNTS = {
@@ -2156,6 +2157,82 @@
   for (const id of ["snapshot-city-filter", "snapshot-price-filter", "snapshot-condition-filter"]) {
     document.querySelector("#" + id)?.addEventListener("change", () => renderSnapshotGrid());
   }
+
+  const directoryURL = 'merchant.html?view=stores';
+  const storeURL = s => directoryURL+'&store='+encodeURIComponent(s.slice(5));
+  function liveCard(o) {
+    const card=document.createElement('article');
+    card.className='card live-card';
+    const a=document.createElement('a');
+    a.href=storeURL(o.s);
+    const emblem=document.createElement('span');
+    if(o.logo){
+      const img=new Image();
+      img.alt=''; img.loading='lazy'; img.src=o.logo;
+      emblem.append(img);
+    } else emblem.textContent=Array.from(o.n)[0] || 'و';
+    const main=document.createElement('div');
+    const title=document.createElement('strong');
+    title.textContent=o.n;
+    const sub=document.createElement('small');
+    sub.textContent=[o.g,o.d].filter(Boolean).join(' • ');
+    main.append(title,sub);
+    a.append(emblem,main);
+    card.append(a);
+    return card;
+  }
+  async function loadDirectory(){
+    const url='https://vjscgberaixrvrwslepe.supabase.co'
+const key='sb_publishable_3M7E3btMkzL1RIwqu2krtw_SUf8hfng'
+    const res=await fetch(url+'/rest/v1/rpc/wasla_directory',{
+      method:'POST',headers:{apikey:key,'Content-Type':'application/json'},
+      body:JSON.stringify({p_store:null})
+    });
+    if(!res.ok)throw Error('Directory unavailable');
+    const data=await res.json();
+    const rows=[];
+    for(const x of data){
+      if(!x?.title || !/^[a-f0-9-]{36}$/i.test(x.store_id))continue;
+      const c=Object.keys(ACTS).find(k=>norm(ACTS[k][1])===norm(x.activity||''))||'other';
+      const o={s:'live-'+x.store_id,live:true,n:x.title,d:x.activity||'',g:x.region||'',c,
+        online:c==='onlineshop',ships:false,off:0,rate:null,at:0,featured:false,verified:false,products:false,p:[],
+        logo:typeof x.picture==='string' && x.picture.startsWith('data:image/jpeg;base64,')?x.picture:''};
+      if(cards.has(o.s))continue;
+      cards.set(o.s,liveCard(o));
+      rows.push(o);
+    }
+    if(!rows.length)return;
+    STORES.unshift(...rows);
+    const style=document.createElement('style');
+    style.textContent=`
+      .wasla-approved{margin:22px 0;text-align:right}
+      .wasla-approved>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+      .wasla-approved h2{font-size:1.15rem;margin:0}
+      .wasla-approved a{color:#74142d;font-weight:700}
+      .wasla-approved .wasla-list{display:flex;overflow-x:auto;gap:12px;padding:3px 2px 10px}
+      .wasla-list>.live-card{flex:0 0 min(300px,94%)}
+      .card.live-card{min-height:0;height:auto;padding:0;background:white;border:1px solid #eadfdd;border-radius:16px;overflow:hidden}
+      .card.live-card[hidden]{display:none!important}
+      .card.live-card>a{display:flex;gap:12px;align-items:center;padding:14px;color:#411020;text-decoration:none;min-height:98px;width:100%;box-sizing:border-box}
+      .live-card>a:focus-visible{outline:3px solid #851b3b;outline-offset:-4px}
+      .card.live-card:hover{border-color:#971f40}
+      .live-card>a>span{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:14px;background:#f8eeef;color:#72102b;font-size:24px;overflow:hidden}
+      .live-card>a>span img{width:64px;height:64px;object-fit:contain}
+      .live-card>a>div{min-width:0;overflow-wrap:anywhere;text-align:right}
+      .live-card strong,.live-card small{display:block}
+      .live-card strong{font-size:17px}
+      .live-card small{margin-top:4px;font-size:13px;font-weight:400;color:#66575b}
+    `;
+    document.head.append(style);
+    const strip=document.createElement('section');
+    strip.className='wasla-approved';
+    strip.innerHTML='<div><h2>المتاجر المعتمدة</h2><a href="merchant.html?view=stores">عرض الكل</a></div><div class="wasla-list"></div>';
+    strip.lastElementChild.append(...rows.map(liveCard));
+    document.querySelector('#v-home .find1')?.after(strip);
+    gp.dispatchEvent(new Event('change'));
+    if(location.hash.startsWith('#all'))render(cur);
+  }
+  const directoryReady=loadDirectory().catch(e=>console.warn('Wasla directory',e));
   addEventListener("hashchange", route);
   route();
   ui();
