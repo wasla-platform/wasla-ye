@@ -2184,24 +2184,58 @@
     const link=card.querySelector('h3 a');
     link.href=storeURL(o.s);
     link.textContent=o.n;
-    card.querySelector('p').textContent=o.d;
+    const tags=document.createElement('span');
+    tags.className='tags';
+    if(o.featured){
+      const tag=document.createElement('span');
+      tag.className='hot';tag.textContent='متميز';tags.append(tag);
+    }
+    if(o.off>0){
+      const tag=document.createElement('span');
+      tag.textContent='خصم '+o.off+'%';tags.append(tag);
+    }
+    if(tags.childElementCount)pic.insertBefore(tags,heart);
+    const info=card.querySelector('p');
+    if(o.rate!=null){
+      const rating=document.querySelector('.card .rt').cloneNode(true);
+      rating.replaceChildren(rating.querySelector('svg'),rating.querySelector('.sr'),o.rate.toFixed(1));
+      info.append(rating);
+    }
+    info.append(o.d);
+    if(o.until||o.verified){
+      const last=document.createElement('div');
+      last.className='last';
+      const date=document.createElement('span');
+      if(o.until){
+        const formatted=new Intl.DateTimeFormat('ar-YE-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(o.until+'T00:00:00Z'));
+        date.textContent=(o.expired?'انتهى العرض في ':'صالح حتى ')+formatted;
+      }
+      last.append(date);
+      if(o.verified)last.append(document.querySelector('.card .last .ver').cloneNode(true));
+      card.append(last);
+    }
     return card;
   }
   async function loadDirectory(){
     const url='https://vjscgberaixrvrwslepe.supabase.co'
 const key='sb_publishable_3M7E3btMkzL1RIwqu2krtw_SUf8hfng'
-    const res=await fetch(url+'/rest/v1/rpc/wasla_directory',{
+    const readDirectory=name=>fetch(url+'/rest/v1/rpc/'+name,{
       method:'POST',headers:{apikey:key,'Content-Type':'application/json'},
       body:JSON.stringify({p_store:null})
     });
+    let res=await readDirectory('wasla_card_directory').catch(()=>null);
+    if(!res?.ok)res=await readDirectory('wasla_directory');
     if(!res.ok)throw Error('Directory unavailable');
+    const today=new Date(Date.now()+10800000).toISOString().slice(0,10);
     const data=await res.json();
     const rows=[];
     for(const x of data){
       if(!x?.title || !/^[a-f0-9-]{36}$/i.test(x.store_id))continue;
       const c=Object.keys(ACTS).find(k=>norm(ACTS[k][1])===norm(x.activity||''))||'other';
       const o={s:'live-'+x.store_id,live:true,n:x.title,d:x.activity||'',g:x.region||'',c,
-        online:c==='onlineshop',ships:false,off:0,rate:null,at:0,featured:false,verified:false,products:false,p:[],
+        online:c==='onlineshop',ships:false,off:x.card_until && x.card_until<today?0:Number(x.card_discount)||0,
+        rate:x.card_rating==null?null:Number(x.card_rating),at:0,featured:x.card_featured===true,
+        verified:x.card_verified===true,until:x.card_until||'',expired:x.card_until && x.card_until<today,products:false,p:[],
         logo:typeof x.picture==='string' && x.picture.startsWith('data:image/jpeg;base64,')?x.picture:''};
       if(cards.has(o.s))continue;
       cards.set(o.s,liveCard(o));
