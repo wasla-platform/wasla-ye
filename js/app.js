@@ -2163,22 +2163,28 @@
   function liveCard(o) {
     const card=document.createElement('article');
     card.className='card live-card';
-    const a=document.createElement('a');
-    a.href=storeURL(o.s);
-    const emblem=document.createElement('span');
+    card.innerHTML='<div class="pic"><span class="where"></span></div><h3><a></a></h3><p></p>';
+    const pic=card.querySelector('.pic');
     if(o.logo){
       const img=new Image();
       img.alt=''; img.loading='lazy'; img.src=o.logo;
-      emblem.append(img);
-    } else emblem.textContent=Array.from(o.n)[0] || 'و';
-    const main=document.createElement('div');
-    const title=document.createElement('strong');
-    title.textContent=o.n;
-    const sub=document.createElement('small');
-    sub.textContent=[o.g,o.d].filter(Boolean).join(' • ');
-    main.append(title,sub);
-    a.append(emblem,main);
-    card.append(a);
+      pic.prepend(img);
+    } else {
+      pic.insertAdjacentHTML('afterbegin',ic('box'));
+    }
+    const heart=document.querySelector('.card .pic button.heart[data-fav]').cloneNode(true);
+    heart.dataset.fav=o.s;
+    heart.classList.remove('pop');
+    heart.setAttribute('aria-label','المفضلة: '+o.n);
+    heart.setAttribute('aria-pressed','false');
+    pic.insertBefore(heart,pic.lastElementChild);
+    const where=pic.querySelector('.where');
+    where.textContent=o.g;
+    where.hidden=!o.g;
+    const link=card.querySelector('h3 a');
+    link.href=storeURL(o.s);
+    link.textContent=o.n;
+    card.querySelector('p').textContent=o.d;
     return card;
   }
   async function loadDirectory(){
@@ -2208,29 +2214,17 @@ const key='sb_publishable_3M7E3btMkzL1RIwqu2krtw_SUf8hfng'
       .wasla-approved{margin:22px 0;text-align:right}
       .wasla-approved>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
       .wasla-approved h2{font-size:1.15rem;margin:0}
-      .wasla-approved a{color:#74142d;font-weight:700}
-      .wasla-approved .wasla-list{display:flex;overflow-x:auto;gap:12px;padding:3px 2px 10px}
-      .wasla-list>.live-card{flex:0 0 min(300px,94%)}
-      .card.live-card{min-height:0;height:auto;padding:0;background:white;border:1px solid #eadfdd;border-radius:16px;overflow:hidden}
-      .card.live-card[hidden]{display:none!important}
-      .card.live-card>a{display:flex;gap:12px;align-items:center;padding:14px;color:#411020;text-decoration:none;min-height:98px;width:100%;box-sizing:border-box}
-      .live-card>a:focus-visible{outline:3px solid #851b3b;outline-offset:-4px}
-      .card.live-card:hover{border-color:#971f40}
-      .live-card>a>span{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:14px;background:#f8eeef;color:#72102b;font-size:24px;overflow:hidden}
-      .live-card>a>span img{width:64px;height:64px;object-fit:contain}
-      .live-card>a>div{min-width:0;overflow-wrap:anywhere;text-align:right}
-      .live-card strong,.live-card small{display:block}
-      .live-card strong{font-size:17px}
-      .live-card small{margin-top:4px;font-size:13px;font-weight:400;color:#66575b}
+      .wasla-approved>div:first-child a{color:#74142d;font-weight:700}
     `;
     document.head.append(style);
     const strip=document.createElement('section');
-    strip.className='wasla-approved';
-    strip.innerHTML='<div><h2>المتاجر المعتمدة</h2><a href="merchant.html?view=stores">عرض الكل</a></div><div class="wasla-list"></div>';
+    strip.className='wasla-approved strip';
+    strip.innerHTML='<div><h2>المتاجر المعتمدة</h2><a href="merchant.html?view=stores">عرض الكل</a></div><div class="wasla-list track"></div>';
     strip.lastElementChild.append(...rows.map(liveCard));
     document.querySelector('#v-home .find1')?.after(strip);
     gp.dispatchEvent(new Event('change'));
     if(location.hash.startsWith('#all'))render(cur);
+    if(!fav.hidden)favs();
   }
   const directoryReady=loadDirectory().catch(e=>console.warn('Wasla directory',e));
   addEventListener("hashchange", route);
